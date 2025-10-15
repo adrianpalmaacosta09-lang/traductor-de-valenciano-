@@ -1,0 +1,92 @@
+!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Traductor Valenciano - Castellano</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, button { font-size: 1em; padding: 5px; }
+    #resultado { margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Traductor Valenciano → Castellano</h2>
+  <input type="text" id="palabra" placeholder="Introduce palabra valenciana" />
+  <button onclick="traducir()">Traducir</button>
+
+  <p id="resultado"></p>
+
+  <script>
+    // Diccionario valenciano -> castellano
+    const diccionario = {
+      "hola": "hola",
+      "adéu": "adiós",
+      "bon dia": "buenos días",
+      "bona vesprada": "buenas tardes",
+      "bona nit": "buenas noches",
+      "gràcies": "gracias",
+      "de res": "de nada",
+      "per favor": "por favor",
+      "perdó": "perdón",
+      "sí": "sí",
+      "no": "no",
+      "com estàs?": "¿cómo estás?",
+      "què tal?": "¿qué tal?",
+      "quant costa?": "¿cuánto cuesta?",
+      "on és...?": "¿dónde está...?",
+      "quina hora és?": "¿qué hora es?",
+      "parles valencià?": "¿hablas valenciano?",
+      "no entenc": "no entiendo",
+      "pots ajudar-me?": "¿puedes ayudarme?",
+      "estic perdut": "estoy perdido",
+      "em dic...": "me llamo...",
+      "d'on ets?": "¿de dónde eres?",
+      "u": "uno",
+      "dos": "dos",
+      "tres": "tres",
+      "quatre": "cuatro",
+      "cinc": "cinco",
+      "dilluns": "lunes",
+      "dimarts": "martes",
+      "dimecres": "miércoles",
+      "dijous": "jueves",
+      "divendres": "viernes",
+      "dissabte": "sábado",
+      "diumenge": "domingo",
+      "gener": "enero",
+      "febrer": "febrero",
+      "març": "marzo",
+      "abril": "abril",
+      "maig": "mayo",
+      "juny": "junio",
+      "juliol": "julio",
+      "agost": "agosto",
+      "setembre": "septiembre",
+      "octubre": "octubre",
+      "novembre": "noviembre",
+      "desembre": "diciembre",
+      "blanc": "blanco",
+      "negre": "negro",
+      "roig": "rojo",
+      "verd": "verde",
+      "blau": "azul",
+      "groc": "amarillo",
+      "pa": "pan",
+      "aigua": "agua",
+      "vi": "vino",
+      "cafè": "café",
+      "arròs": "arroz"
+    };
+
+    function traducir() {
+      let palabra = document.getElementById("palabra").value.toLowerCase().trim();
+      let resultado = diccionario[palabra];
+      if (resultado) {
+        document.getElementById("resultado").textContent = `Traducción: ${resultado}`;
+      } else {
+        document.getElementById("resultado").textContent = "Palabra no encontrada en el diccionario.";
+      }
+    }
+  </script>
+</body>
+</html>
